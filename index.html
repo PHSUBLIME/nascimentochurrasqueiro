@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nascimento Churrasqueiro | Buffet de Churrasco para Eventos</title>
+    <meta name="description" content="O melhor churrasco para o seu evento! Buffet completo para festas, confraternizações e eventos no Rio de Janeiro. Faça seu orçamento!">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ember: '#0d0908',
+                        charcoal: '#18110f',
+                        crimson: '#6b0f0f',
+                        crimsonLight: '#8e1616',
+                        gold: '#e5a93c',
+                        goldLight: '#f8d070',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        script: ['Great Vibes', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .bg-hero-pattern {
+            background-image: linear-gradient(to bottom, rgba(13, 9, 8, 0.85), rgba(13, 9, 8, 0.95)), url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #f8d070 0%, #d49424 100%);
+        }
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #f8d070 0%, #e5a93c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-ember text-gray-100 font-sans antialiased selection:bg-gold selection:text-ember">
+
+    <!-- Navbar -->
+    <header class="fixed w-full z-50 bg-ember/95 backdrop-blur-md border-b border-gold/20">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex flex-col leading-none">
+                <span class="font-serif font-bold text-xl md:text-2xl tracking-wide text-white">Nascimento</span>
+                <span class="font-script text-gold text-xl md:text-2xl -mt-1">Churrasqueiro</span>
+            </a>
+            
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold uppercase tracking-wider">
+                <a href="#servicos" class="hover:text-gold transition">O Buffet</a>
+                <a href="#cardapio" class="hover:text-gold transition">Estrutura</a>
+                <a href="#sobre" class="hover:text-gold transition">Quem Faz</a>
+                <a href="#orcamento" class="gold-gradient text-ember px-5 py-2.5 rounded-full font-bold hover:brightness-110 transition shadow-lg shadow-gold/20">
+                    Pedir Orçamento
+                </a>
+            </nav>
+
+            <!-- Mobile CTA -->
+            <a href="#orcamento" class="md:hidden gold-gradient text-ember px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider">
+                Orçamento
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-hero-pattern min-h-screen flex items-center pt-24 pb-16 px-4 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            
+            <div class="space-y-6 text-center md:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-crimson/80 border border-gold/40 text-goldLight text-xs md:text-sm font-semibold uppercase tracking-widest">
+                    <i class="fa-solid fa-fire text-orange-400"></i> Buffet de Churrasco Profissional
+                </div>
+
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">
+                    O melhor churrasco para o <span class="gold-text-gradient">seu evento!</span>
+                </h1>
+
+                <p class="text-gray-300 text-base md:text-lg max-w-xl mx-auto md:mx-0 leading-relaxed">
+                    Você aproveita a festa com seus convidados enquanto nós cuidamos de tudo: cortes selecionados, guarnições frescas, equipe treinada e churrasco no ponto perfeito.
+                </p>
+
+                <!-- Badges de Eventos -->
+                <div class="flex flex-wrap justify-center md:justify-start gap-4 text-sm font-semibold text-gray-200 pt-2">
+                    <span class="flex items-center gap-2 bg-charcoal px-3 py-2 rounded-lg border border-white/10">
+                        <i class="fa-regular fa-calendar-check text-gold"></i> Festas
+                    </span>
+                    <span class="flex items-center gap-2 bg-charcoal px-3 py-2 rounded-lg border border-white/10">
+                        <i class="fa-solid fa-users text-gold"></i> Confraternizações
+                    </span>
+                    <span class="flex items-center gap-2 bg-charcoal px-3 py-2 rounded-lg border border-white/10">
+                        <i class="fa-solid fa-champagne-glasses text-gold"></i> Eventos
+                    </span>
+                </div>
+
+                <!-- CTAs -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-4 justify-center md:justify-start">
+                    <a href="#orcamento" class="gold-gradient text-ember font-extrabold px-8 py-4 rounded-xl text-center shadow-xl shadow-gold/20 hover:scale-105 transition transform flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> FAZER ORÇAMENTO AGORA
+                    </a>
+                    <a href="#cardapio" class="border border-gold/50 text-gold hover:bg-gold/10 font-bold px-8 py-4 rounded-xl text-center transition">
+                        Ver o que está incluso
+                    </a>
+                </div>
+            </div>
+
+            <!-- Foto Destaque (Substitua o src pela foto real do Nascimento) -->
+            <div class="relative flex justify-center">
+                <div class="relative w-72 h-72 md:w-96 md:h-96 rounded-full p-2 bg-gradient-to-tr from-crimson via-gold to-ember shadow-2xl shadow-crimson/40">
+                    <!-- DICA: Coloque a foto recortada do cliente aqui (ex: img/nascimento.jpg) -->
+                    <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Nascimento Churrasqueiro" 
+                         class="w-full h-full object-cover rounded-full border-4 border-ember">
+                    
+                    <!-- Selo Flutuante -->
+                    <div class="absolute -bottom-4 -right-2 md:right-4 bg-charcoal border border-gold/50 px-5 py-3 rounded-2xl shadow-xl text-center">
+                        <p class="text-gold font-bold text-lg leading-none">100%</p>
+                        <p class="text-xs text-gray-300 uppercase tracking-wider mt-1">Qualidade & Sabor</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Diferenciais / Por que contratar -->
+    <section id="servicos" class="py-20 px-4 bg-charcoal border-y border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-gold font-bold uppercase tracking-widest text-xs">Experiência Completa</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">Por que escolher o <span class="text-gold">Nascimento Churrasqueiro?</span></h2>
+                <p class="text-gray-400 mt-3">Não entregamos apenas carne assada. Levamos tranquilidade, organização e um buffet visualmente impecável para impressionar seus convidados.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-ember p-8 rounded-2xl border border-white/10 hover:border-gold/40 transition group">
+                    <div class="w-14 h-14 rounded-xl bg-crimson/30 flex items-center justify-center text-gold text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-fire-burner"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Churrasco na Brasa de Verdade</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Carnes nobres, linguiças artesanais e acompanhamentos preparados na hora, servidos sempre quentes em réchauds de inox.</p>
+                </div>
+
+                <div class="bg-ember p-8 rounded-2xl border border-white/10 hover:border-gold/40 transition group">
+                    <div class="w-14 h-14 rounded-xl bg-crimson/30 flex items-center justify-center text-gold text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Mesa Completa & Saladas</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Guarnições tradicionais, saladas frescas e mesa de frutas decorada para equilibrar o paladar e valorizar a apresentação da sua festa.</p>
+                </div>
+
+                <div class="bg-ember p-8 rounded-2xl border border-white/10 hover:border-gold/40 transition group">
+                    <div class="w-14 h-14 rounded-xl bg-crimson/30 flex items-center justify-center text-gold text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Zero Trabalho para Você</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Você não precisa se preocupar com churrasqueira, compras ou limpeza do preparo. Chegamos antes, organizamos e servimos com excelência.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estrutura / Cardápio -->
+    <section id="cardapio" class="py-20 px-4 bg-ember">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <span class="text-gold font-bold uppercase tracking-widest text-xs">Cardápio Personalizável</span>
+                    <h2 class="text-3xl md:text-4xl font-bold">Um Buffet completo pensado no seu evento</h2>
+                    <p class="text-gray-400">Montamos pacotes sob medida de acordo com a quantidade de convidados e o estilo da sua festa.</p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-4 bg-charcoal p-4 rounded-xl border border-white/5">
+                            <i class="fa-solid fa-check-circle text-gold text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-white">Cortes & Assados Selecionados</h4>
+                                <p class="text-sm text-gray-400">Picanha, alcatra, contrafilé, frango, coração, linguiça toscana, pão de alho e queijo coalho.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 bg-charcoal p-4 rounded-xl border border-white/5">
+                            <i class="fa-solid fa-check-circle text-gold text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-white">Guarnições & Acompanhamentos</h4>
+                                <p class="text-sm text-gray-400">Arroz branco, feijão tropeiro/farofa especial, maionese, vinagrete e batata.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 bg-charcoal p-4 rounded-xl border border-white/5">
+                            <i class="fa-solid fa-check-circle text-gold text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-white">Mesa de Saladas & Frutas</h4>
+                                <p class="text-sm text-gray-400">Apresentação impecável com folhas verdes, legumes e frutas frescas da estação.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid de Fotos de Serviço (Trocar por fotos reais do cliente) -->
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Carnes na brasa" class="rounded-2xl h-48 md:h-64 w-full object-cover border border-gold/20">
+                    <img src="https://images.unsplash.com/photo-1558030006-450675393462?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Churrasco servido" class="rounded-2xl h-48 md:h-64 w-full object-cover border border-gold/20 mt-6">
+                    <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Buffet completo" class="rounded-2xl h-48 md:h-64 w-full object-cover border border-gold/20 -mt-6">
+                    <img src="https://images.unsplash.com/photo-1534177616072-ef7dc120449d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Mesa de frutas e saladas" class="rounded-2xl h-48 md:h-64 w-full object-cover border border-gold/20">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre / Autoridade -->
+    <section id="sobre" class="py-16 px-4 bg-gradient-to-r from-crimson/40 via-charcoal to-ember border-y border-gold/20">
+        <div class="max-w-4xl mx-auto text-center space-y-6">
+            <h2 class="text-3xl font-bold">Compromisso com o seu evento</h2>
+            <p class="text-gray-300 text-lg leading-relaxed">
+                À frente da equipe, <strong class="text-gold">Nascimento Churrasqueiro</strong> une experiência na brasa, higiene rigorosa e atendimento cordial. Seja um aniversário íntimo em casa ou uma grande confraternização de empresa, tratamos cada festa como única.
+            </p>
+            <div class="pt-2">
+                <a href="https://instagram.com/nascimentochurrasqueiro" target="_blank" class="inline-flex items-center gap-2 text-gold hover:text-goldLight font-semibold border border-gold/40 px-6 py-3 rounded-full transition">
+                    <i class="fa-brands fa-instagram text-xl"></i> Acompanhe nosso trabalho no @nascimentochurrasqueiro
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulário de Orçamento Rápido (Conversão Direta para WhatsApp) -->
+    <section id="orcamento" class="py-20 px-4 bg-ember">
+        <div class="max-w-3xl mx-auto bg-charcoal rounded-3xl p-8 md:p-12 border border-gold/30 shadow-2xl">
+            <div class="text-center mb-8">
+                <span class="text-gold font-bold uppercase tracking-widest text-xs">Atendimento Rápido</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">Solicite seu Orçamento</h2>
+                <p class="text-gray-400 mt-2 text-sm">Preencha os dados abaixo e receba sua proposta personalizada direto no WhatsApp.</p>
+            </div>
+
+            <form id="whatsappForm" class="space-y-5">
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-300 mb-2">Seu Nome *</label>
+                        <input type="text" id="nome" required placeholder="Ex: Carlos Silva" class="w-full bg-ember border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-300 mb-2">Tipo de Evento *</label>
+                        <select id="tipoEvento" required class="w-full bg-ember border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold">
+                            <option value="Festa / Aniversário">Festa / Aniversário</option>
+                            <option value="Confraternização de Empresa">Confraternização de Empresa</option>
+                            <option value="Casamento / Noivado">Casamento / Noivado</option>
+                            <option value="Churrasco entre Amigos / Família">Churrasco entre Amigos / Família</option>
+                            <option value="Outro Evento">Outro Evento</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-300 mb-2">Qtd. de Pessoas *</label>
+                        <input type="number" id="convidados" required min="10" placeholder="Ex: 50" class="w-full bg-ember border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-300 mb-2">Data do Evento</label>
+                        <input type="date" id="dataEvento" class="w-full bg-ember border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-300 mb-2">Bairro / Cidade *</label>
+                        <input type="text" id="local" required placeholder="Ex: Barra da Tijuca - RJ" class="w-full bg-ember border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-300 mb-2">Observações (Opcional)</label>
+                    <textarea id="obs" rows="3" placeholder="Ex: Gostaria de saber sobre opções com garçom, bebidas ou tempo de festa..." class="w-full bg-ember border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold"></textarea>
+                </div>
+
+                <button type="submit" class="w-full gold-gradient text-ember font-extrabold text-lg py-4 rounded-xl shadow-lg shadow-gold/20 hover:brightness-110 transition flex items-center justify-center gap-3">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i> ENVIAR E PEDIR ORÇAMENTO NO WHATSAPP
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 px-4 border-t border-white/10 text-center md:text-left">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+                <span class="font-serif font-bold text-2xl text-white">Nascimento</span>
+                <span class="font-script text-gold text-2xl ml-1">Churrasqueiro</span>
+                <p class="text-gray-500 text-sm mt-1">Buffet de Churrasco • Festas, Confraternizações e Eventos</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-6 text-sm">
+                <a href="https://wa.me/5521991189158" target="_blank" class="flex items-center gap-2 text-gray-300 hover:text-gold transition">
+                    <i class="fa-brands fa-whatsapp text-green-500 text-lg"></i> (21) 99118-9158
+                </a>
+                <a href="https://instagram.com/nascimentochurrasqueiro" target="_blank" class="flex items-center gap-2 text-gray-300 hover:text-gold transition">
+                    <i class="fa-brands fa-instagram text-pink-500 text-lg"></i> @nascimentochurrasqueiro
+                </a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-8 pt-6 border-t border-white/5 text-center text-xs text-gray-600">
+            &copy; <span id="year"></span> Nascimento Churrasqueiro. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante do WhatsApp -->
+    <a href="https://wa.me/5521991189158?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20buffet%20de%20churrasco." 
+       target="_blank" 
+       aria-label="Falar no WhatsApp"
+       class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl shadow-green-500/40 hover:scale-110 transition">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Script para enviar o formulário direto para o WhatsApp -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nome = document.getElementById('nome').value.trim();
+            const tipoEvento = document.getElementById('tipoEvento').value;
+            const convidados = document.getElementById('convidados').value;
+            const dataEventoRaw = document.getElementById('dataEvento').value;
+            const local = document.getElementById('local').value.trim();
+            const obs = document.getElementById('obs').value.trim();
+
+            let dataFormatada = 'A definir';
+            if (dataEventoRaw) {
+                const partes = dataEventoRaw.split('-');
+                dataFormatada = `${partes[2]}/${partes[1]}/${partes[0]}`;
+            }
+
+            let mensagem = `Olá *Nascimento Churrasqueiro*! Gostaria de um orçamento pelo site:\n\n`;
+            mensagem += `👤 *Nome:* ${nome}\n`;
+            mensagem += `🎉 *Evento:* ${tipoEvento}\n`;
+            mensagem += `👥 *Convidados:* ${convidados} pessoas\n`;
+            mensagem += `📅 *Data:* ${dataFormatada}\n`;
+            mensagem += `📍 *Local:* ${local}\n`;
+            if (obs) {
+                mensagem += `📝 *Obs:* ${obs}\n`;
+            }
+
+            const numero = '5521991189158';
+            const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+            window.open(url, '_blank');
+        });
+    </script>
+</body>
+</html>
