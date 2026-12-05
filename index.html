@@ -57,7 +57,7 @@
         }
     </style>
 </head>
-<body class="bg-ember text-gray-100 font-sans antialiased selection:bg-gold selection:text-ember">
+<body class="bg-ember text-gray-100 font-sans antialiased selection:bg-gold selection:text-ember overflow-x-hidden">
 
     <!-- Navbar -->
     <header class="fixed w-full z-50 bg-ember/95 backdrop-blur-md border-b border-gold/20">
@@ -236,14 +236,14 @@
                 </p>
             </div>
 
-            <div class="bg-ember rounded-3xl p-6 md:p-8 border border-gold/30 shadow-2xl">
+            <div class="bg-ember rounded-3xl p-4 sm:p-6 md:p-8 border border-gold/30 shadow-2xl">
                 <!-- Cabeçalho do Calendário -->
                 <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6 pb-4 border-b border-white/10">
                     <div class="flex items-center gap-3">
                         <button id="prevMonth" class="w-10 h-10 rounded-xl bg-charcoal border border-white/10 hover:border-gold text-gold flex items-center justify-center transition">
                             <i class="fa-solid fa-chevron-left"></i>
                         </button>
-                        <h3 id="currentMonthLabel" class="text-xl md:text-2xl font-bold capitalize min-w-[190px] text-center">Carregando...</h3>
+                        <h3 id="currentMonthLabel" class="text-lg sm:text-xl md:text-2xl font-bold capitalize min-w-[160px] text-center">Carregando...</h3>
                         <button id="nextMonth" class="w-10 h-10 rounded-xl bg-charcoal border border-white/10 hover:border-gold text-gold flex items-center justify-center transition">
                             <i class="fa-solid fa-chevron-right"></i>
                         </button>
@@ -264,14 +264,12 @@
                 </div>
 
                 <!-- Dias da Semana -->
-                <div class="grid grid-cols-7 gap-2 text-center text-xs font-bold uppercase text-gold mb-3">
+                <div class="grid grid-cols-7 gap-1 sm:gap-2 text-center text-xs font-bold uppercase text-gold mb-3">
                     <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
                 </div>
 
                 <!-- Grid dos Dias -->
-                <div id="calendarGrid" class="grid grid-cols-7 gap-2">
-                    <!-- Preenchido via JS -->
-                </div>
+                <div id="calendarGrid" class="grid grid-cols-7 gap-1 sm:gap-2"></div>
 
                 <!-- Status da Data Selecionada -->
                 <div id="agendaFeedback" class="mt-6 p-4 rounded-xl bg-charcoal border border-white/10 text-center text-sm text-gray-300 hidden"></div>
@@ -296,7 +294,7 @@
 
     <!-- Formulário de Orçamento -->
     <section id="orcamento" class="py-20 px-4 bg-ember">
-        <div class="max-w-3xl mx-auto bg-charcoal rounded-3xl p-8 md:p-12 border border-gold/30 shadow-2xl">
+        <div class="max-w-3xl mx-auto bg-charcoal rounded-3xl p-6 sm:p-8 md:p-12 border border-gold/30 shadow-2xl">
             <div class="text-center mb-8">
                 <span class="text-gold font-bold uppercase tracking-widest text-xs">Atendimento Rápido</span>
                 <h2 class="text-3xl md:text-4xl font-bold mt-2">Solicite seu Orçamento</h2>
@@ -328,7 +326,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold uppercase text-gray-300 mb-2">Data do Evento</label>
-                        <input type="date" id="dataEvento" class="w-full bg-ember border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold">
+                        <input type="date" id="dataEvento" class="w-full min-w-0 block bg-ember border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold">
                     </div>
                     <div>
                         <label class="block text-xs font-bold uppercase text-gray-300 mb-2">Bairro / Cidade *</label>
@@ -341,14 +339,14 @@
                     <textarea id="obs" rows="3" placeholder="Ex: Gostaria de saber sobre opções com garçom, bebidas ou tempo de festa..." class="w-full bg-ember border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold"></textarea>
                 </div>
 
-                <button type="submit" class="w-full gold-gradient text-ember font-extrabold text-lg py-4 rounded-xl shadow-lg shadow-gold/20 hover:brightness-110 transition flex items-center justify-center gap-3">
+                <button type="submit" class="w-full gold-gradient text-ember font-extrabold text-base sm:text-lg py-4 px-4 rounded-xl shadow-lg shadow-gold/20 hover:brightness-110 transition flex items-center justify-center gap-3">
                     <i class="fa-brands fa-whatsapp text-2xl"></i> ENVIAR E PEDIR ORÇAMENTO NO WHATSAPP
                 </button>
             </form>
         </div>
     </section>
 
-    <!-- Footer (Sem link de Admin) -->
+    <!-- Footer -->
     <footer class="bg-black py-12 px-4 border-t border-white/10 text-center md:text-left">
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="flex flex-col md:flex-row items-center gap-4">
@@ -385,11 +383,7 @@
 
     <!-- Scripts -->
     <script>
-        // =========================================================================
-        // COLE AQUI A URL DO SEU FIREBASE REALTIME DATABASE (MESMA DO admin.html)
-        // Exemplo: "https://nascimento-buffet-default-rtdb.firebaseio.com"
-        // =========================================================================
-        const FIREBASE_URL = "";
+        const FIREBASE_URL = "https://nascimento-churrasco-default-rtdb.firebaseio.com";
 
         document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -402,17 +396,13 @@
         let reservas = {};
 
         async function carregarReservas() {
-            if (FIREBASE_URL) {
-                try {
-                    const res = await fetch(`${FIREBASE_URL.replace(/\/$/, '')}/reservas.json`);
-                    const data = await res.json();
-                    reservas = data || {};
-                } catch (err) {
-                    console.error('Erro ao buscar agenda:', err);
-                    reservas = {};
-                }
-            } else {
-                reservas = JSON.parse(localStorage.getItem('nascimento_reservas') || '{}');
+            try {
+                const res = await fetch(`${FIREBASE_URL.replace(/\/$/, '')}/reservas.json`);
+                const data = await res.json();
+                reservas = data || {};
+            } catch (err) {
+                console.error('Erro ao buscar agenda:', err);
+                reservas = {};
             }
             renderizarCalendario();
         }
@@ -444,14 +434,14 @@
                 btn.type = 'button';
 
                 if (passado) {
-                    btn.className = 'py-3 md:py-4 rounded-xl bg-white/5 text-gray-600 cursor-not-allowed text-sm font-semibold';
+                    btn.className = 'py-3 md:py-4 rounded-xl bg-white/5 text-gray-600 cursor-not-allowed text-xs sm:text-sm font-semibold';
                     btn.innerHTML = `<span>${dia}</span>`;
                     btn.disabled = true;
                 } else if (reservado) {
-                    btn.className = 'py-2.5 md:py-3 rounded-xl bg-red-900/40 border border-red-500/50 text-red-200 cursor-not-allowed flex flex-col items-center justify-center relative';
+                    btn.className = 'py-2 md:py-3 rounded-xl bg-red-900/40 border border-red-500/50 text-red-200 cursor-not-allowed flex flex-col items-center justify-center relative';
                     btn.innerHTML = `
-                        <span class="text-sm font-bold line-through">${dia}</span>
-                        <span class="text-[9px] md:text-[10px] uppercase font-bold text-red-400 mt-0.5">Reservado</span>
+                        <span class="text-xs sm:text-sm font-bold line-through">${dia}</span>
+                        <span class="text-[8px] sm:text-[10px] uppercase font-bold text-red-400 mt-0.5">Lotado</span>
                     `;
                     btn.onclick = () => {
                         const fb = document.getElementById('agendaFeedback');
@@ -459,10 +449,10 @@
                         fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-red-400 mr-1"></i> O dia <strong>${dia}/${mesAtual + 1}/${anoAtual}</strong> já está reservado! Escolha outra data disponível em verde.`;
                     };
                 } else {
-                    btn.className = 'py-2.5 md:py-3 rounded-xl bg-emerald-950/40 border border-emerald-500/40 hover:border-gold hover:bg-gold/20 text-white transition flex flex-col items-center justify-center group cursor-pointer';
+                    btn.className = 'py-2 md:py-3 rounded-xl bg-emerald-950/40 border border-emerald-500/40 hover:border-gold hover:bg-gold/20 text-white transition flex flex-col items-center justify-center group cursor-pointer';
                     btn.innerHTML = `
-                        <span class="text-sm font-bold group-hover:text-gold">${dia}</span>
-                        <span class="text-[9px] md:text-[10px] uppercase font-semibold text-emerald-400 group-hover:text-gold mt-0.5">Livre</span>
+                        <span class="text-xs sm:text-sm font-bold group-hover:text-gold">${dia}</span>
+                        <span class="text-[8px] sm:text-[10px] uppercase font-semibold text-emerald-400 group-hover:text-gold mt-0.5">Livre</span>
                     `;
                     btn.onclick = () => {
                         document.getElementById('dataEvento').value = dataISO;
