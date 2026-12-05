@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin | Nascimento Churrasqueiro</title>
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/mgK4SCG9/5a83d545-2b93-4583-904d-08fbfcb3115a.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ember: '#0d0908',
+                        charcoal: '#18110f',
+                        crimson: '#6b0f0f',
+                        gold: '#e5a93c',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        script: ['Great Vibes', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-ember text-gray-100 font-sans min-h-screen">
+
+    <!-- Tela de Login -->
+    <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-charcoal border border-gold/30 rounded-3xl p-8 w-full max-w-md shadow-2xl text-center space-y-6">
+            <div class="w-20 h-20 mx-auto rounded-full bg-[#f7f7f7] p-1 border-2 border-gold overflow-hidden">
+                <img src="https://i.postimg.cc/mgK4SCG9/5a83d545-2b93-4583-904d-08fbfcb3115a.png" alt="Logo" class="w-full h-full object-contain rounded-full">
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold text-white">Painel do Administrador</h1>
+                <p class="text-sm text-gray-400 mt-1">Controle de Agenda e Reservas</p>
+            </div>
+            <form id="loginForm" class="space-y-4 text-left">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Senha de Acesso</label>
+                    <input type="password" id="adminPassword" required placeholder="Digite sua senha" class="w-full bg-ember border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold">
+                </div>
+                <p id="loginError" class="text-red-400 text-xs hidden">Senha incorreta. Tente novamente.</p>
+                <button type="submit" class="w-full bg-gradient-to-r from-[#f8d070] to-[#d49424] text-ember font-extrabold py-3.5 rounded-xl hover:brightness-110 transition">
+                    ENTRAR NO PAINEL
+                </button>
+            </form>
+            <a href="index.html" class="inline-block text-xs text-gray-500 hover:text-gold transition">
+                <i class="fa-solid fa-arrow-left mr-1"></i> Voltar para o site público
+            </a>
+        </div>
+    </div>
+
+    <!-- Painel Principal (Oculto até fazer login) -->
+    <div id="adminPanel" class="hidden">
+        <!-- Header Admin -->
+        <header class="bg-charcoal border-b border-gold/20 px-4 py-3 sticky top-0 z-40">
+            <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-[#f7f7f7] p-0.5 border border-gold overflow-hidden">
+                        <img src="https://i.postimg.cc/mgK4SCG9/5a83d545-2b93-4583-904d-08fbfcb3115a.png" class="w-full h-full object-contain rounded-full">
+                    </div>
+                    <div>
+                        <span class="font-bold text-white block leading-none">Gestão de Reservas</span>
+                        <span id="connectionStatus" class="text-[11px] text-amber-400 font-semibold">Verificando conexão...</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="index.html" target="_blank" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-2 rounded-lg transition">
+                        <i class="fa-solid fa-external-link-alt mr-1"></i> Ver Site
+                    </a>
+                    <button id="logoutBtn" class="text-xs bg-red-900/50 hover:bg-red-800 text-red-200 px-3 py-2 rounded-lg transition">
+                        Sair
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-6xl mx-auto p-4 md:p-8 grid lg:grid-cols-12 gap-8">
+            
+            <!-- Coluna Esquerda: Formulário de Nova Reserva -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="bg-charcoal border border-gold/30 rounded-2xl p-6 shadow-xl">
+                    <h2 class="text-xl font-bold text-gold mb-1"><i class="fa-solid fa-calendar-plus mr-2"></i>Registrar Reserva</h2>
+                    <p class="text-xs text-gray-400 mb-5">Ao salvar, a data fica marcada como <strong>Reservada</strong> automaticamente no mural do site.</p>
+
+                    <form id="reservaForm" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-300 mb-1.5">Data do Evento *</label>
+                            <input type="date" id="resData" required class="w-full bg-ember border border-white/15 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-gold">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-300 mb-1.5">Nome do Cliente (Privado) *</label>
+                            <input type="text" id="resCliente" required placeholder="Ex: João Pedro" class="w-full bg-ember border border-white/15 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-gold">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-gray-300 mb-1.5">Tipo de Evento</label>
+                                <input type="text" id="resEvento" placeholder="Ex: Aniversário" class="w-full bg-ember border border-white/15 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-gold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-gray-300 mb-1.5">Convidados</label>
+                                <input type="number" id="resPessoas" placeholder="Ex: 60" class="w-full bg-ember border border-white/15 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-gold">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-300 mb-1.5">Local / Telefone / Obs (Privado)</label>
+                            <input type="text" id="resObs" placeholder="Ex: Recreio - Sinal pago (21) 99999-9999" class="w-full bg-ember border border-white/15 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-gold">
+                        </div>
+
+                        <button type="submit" id="btnSalvar" class="w-full bg-gradient-to-r from-[#f8d070] to-[#d49424] text-ember font-extrabold py-3.5 rounded-xl hover:brightness-110 transition">
+                            BLOQUEAR DATA E SALVAR RESERVA
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Coluna Direita: Calendário + Lista de Reservas -->
+            <div class="lg:col-span-7 space-y-6">
+                
+                <!-- Calendário Rápido -->
+                <div class="bg-charcoal border border-white/10 rounded-2xl p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-lg">Visão do Calendário</h3>
+                        <div class="flex items-center gap-2">
+                            <button id="adminPrev" class="w-8 h-8 rounded-lg bg-ember border border-white/10 text-gold hover:border-gold"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                            <span id="adminMonthLabel" class="font-bold text-sm min-w-[140px] text-center capitalize"></span>
+                            <button id="adminNext" class="w-8 h-8 rounded-lg bg-ember border border-white/10 text-gold hover:border-gold"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold uppercase text-gray-400 mb-2">
+                        <div>D</div><div>S</div><div>T</div><div>Q</div><div>Q</div><div>S</div><div>S</div>
+                    </div>
+                    <div id="adminCalendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+                </div>
+
+                <!-- Lista das Datas Reservadas -->
+                <div class="bg-charcoal border border-white/10 rounded-2xl p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-lg"><i class="fa-solid fa-list-check text-gold mr-2"></i>Datas Reservadas (<span id="totalCount">0</span>)</h3>
+                    </div>
+                    <div id="reservasList" class="space-y-3 max-h-[400px] overflow-y-auto pr-1">
+                        <p class="text-gray-500 text-sm">Carregando reservas...</p>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. SENHA DO PAINEL ADMIN (Mude para a senha que preferir)
+        // =========================================================================
+        const SENHA_ADMIN = "nascimento2025";
+
+        // =========================================================================
+        // 2. COLE AQUI A URL DO SEU FIREBASE REALTIME DATABASE (MESMA DO index.html)
+        // Exemplo: "https://nascimento-buffet-default-rtdb.firebaseio.com"
+        // =========================================================================
+        const FIREBASE_URL = "";
+
+        // --- Controle de Login ---
+        const loginScreen = document.getElementById('loginScreen');
+        const adminPanel = document.getElementById('adminPanel');
+
+        function verificarSessao() {
+            if (sessionStorage.getItem('admin_logado') === 'true') {
+                loginScreen.classList.add('hidden');
+                adminPanel.classList.remove('hidden');
+                iniciarPainel();
+            }
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const senhaDigitada = document.getElementById('adminPassword').value;
+            if (senhaDigitada === SENHA_ADMIN) {
+                sessionStorage.setItem('admin_logado', 'true');
+                document.getElementById('loginError').classList.add('hidden');
+                verificarSessao();
+            } else {
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            sessionStorage.removeItem('admin_logado');
+            location.reload();
+        });
+
+        // --- Banco de Dados & Agenda ---
+        const meses = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+        const hoje = new Date();
+        let mesAtual = hoje.getMonth();
+        let anoAtual = hoje.getFullYear();
+        let reservas = {};
+
+        function atualizarBadgeConexao() {
+            const badge = document.getElementById('connectionStatus');
+            if (FIREBASE_URL) {
+                badge.innerHTML = '<i class="fa-solid fa-cloud text-emerald-400 mr-1"></i> Online (Sincronizado na Nuvem)';
+                badge.className = 'text-[11px] text-emerald-400 font-semibold';
+            } else {
+                badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-400 mr-1"></i> Modo Teste Local (Configure o Firebase para sincronizar entre celulares)';
+                badge.className = 'text-[11px] text-amber-400 font-semibold';
+            }
+        }
+
+        async function carregarReservas() {
+            if (FIREBASE_URL) {
+                try {
+                    const res = await fetch(`${FIREBASE_URL.replace(/\/$/, '')}/reservas.json`);
+                    reservas = (await res.json()) || {};
+                } catch (err) {
+                    alert('Erro ao conectar no Firebase. Verifique a URL configurada.');
+                }
+            } else {
+                reservas = JSON.parse(localStorage.getItem('nascimento_reservas') || '{}');
+            }
+            renderizarLista();
+            renderizarCalendarioAdmin();
+        }
+
+        async function salvarReserva(dataISO, objeto) {
+            if (FIREBASE_URL) {
+                await fetch(`${FIREBASE_URL.replace(/\/$/, '')}/reservas/${dataISO}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(objeto)
+                });
+            } else {
+                reservas[dataISO] = objeto;
+                localStorage.setItem('nascimento_reservas', JSON.stringify(reservas));
+            }
+            await carregarReservas();
+        }
+
+        async function excluirReserva(dataISO) {
+            if (!confirm(`Deseja liberar a data ${formatarBR(dataISO)} e deixá-la disponível novamente no site?`)) return;
+
+            if (FIREBASE_URL) {
+                await fetch(`${FIREBASE_URL.replace(/\/$/, '')}/reservas/${dataISO}.json`, {
+                    method: 'DELETE'
+                });
+            } else {
+                delete reservas[dataISO];
+                localStorage.setItem('nascimento_reservas', JSON.stringify(reservas));
+            }
+            await carregarReservas();
+        }
+
+        function formatarBR(dataISO) {
+            const [y, m, d] = dataISO.split('-');
+            return `${d}/${m}/${y}`;
+        }
+
+        function renderizarLista() {
+            const lista = document.getElementById('reservasList');
+            const datasOrdenadas = Object.keys(reservas).sort();
+            document.getElementById('totalCount').textContent = datasOrdenadas.length;
+
+            if (datasOrdenadas.length === 0) {
+                lista.innerHTML = '<p class="text-gray-500 text-sm text-center py-6">Nenhuma reserva registrada ainda.</p>';
+                return;
+            }
+
+            lista.innerHTML = '';
+            datasOrdenadas.forEach(dataISO => {
+                const item = reservas[dataISO];
+                const div = document.createElement('div');
+                div.className = 'bg-ember border border-white/10 rounded-xl p-4 flex justify-between items-center gap-4';
+                div.innerHTML = `
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-red-900/60 text-red-200 border border-red-500/40 text-xs font-bold px-2.5 py-0.5 rounded-md">
+                                ${formatarBR(dataISO)}
+                            </span>
+                            <span class="font-bold text-white text-sm">${item.cliente}</span>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-1.5">
+                            ${item.evento ? `🎉 ${item.evento}` : ''} 
+                            ${item.pessoas ? `• 👥 ${item.pessoas} pessoas` : ''} 
+                            ${item.obs ? `• 📝 ${item.obs}` : ''}
+                        </p>
+                    </div>
+                    <button onclick="excluirReserva('${dataISO}')" class="text-red-400 hover:text-red-300 hover:bg-red-900/30 p-2 rounded-lg transition" title="Liberar Data">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                `;
+                lista.appendChild(div);
+            });
+        }
+
+        function renderizarCalendarioAdmin() {
+            const grid = document.getElementById('adminCalendarGrid');
+            document.getElementById('adminMonthLabel').textContent = `${meses[mesAtual]} ${anoAtual}`;
+            grid.innerHTML = '';
+
+            const primeiroDia = new Date(anoAtual, mesAtual, 1).getDay();
+            const totalDias = new Date(anoAtual, mesAtual + 1, 0).getDate();
+
+            for (let i = 0; i < primeiroDia; i++) grid.innerHTML += '<div></div>';
+
+            for (let d = 1; d <= totalDias; d++) {
+                const dataISO = `${anoAtual}-${String(mesAtual + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const reservado = reservas[dataISO];
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = reservado
+                    ? 'py-2 rounded-lg bg-red-900/60 border border-red-500 text-white text-xs font-bold hover:brightness-125 transition'
+                    : 'py-2 rounded-lg bg-ember border border-white/10 text-gray-300 text-xs hover:border-gold hover:text-gold transition';
+                btn.textContent = d;
+                btn.title = reservado ? `Reservado: ${reservado.cliente}` : 'Clique para selecionar esta data';
+                btn.onclick = () => {
+                    document.getElementById('resData').value = dataISO;
+                    if (reservado) {
+                        document.getElementById('resCliente').value = reservado.cliente || '';
+                        document.getElementById('resEvento').value = reservado.evento || '';
+                        document.getElementById('resPessoas').value = reservado.pessoas || '';
+                        document.getElementById('resObs').value = reservado.obs || '';
+                    } else {
+                        document.getElementById('resCliente').value = '';
+                        document.getElementById('resEvento').value = '';
+                        document.getElementById('resPessoas').value = '';
+                        document.getElementById('resObs').value = '';
+                    }
+                };
+                grid.appendChild(btn);
+            }
+        }
+
+        document.getElementById('reservaForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btnSalvar');
+            btn.disabled = true;
+            btn.textContent = 'SALVANDO...';
+
+            const dataISO = document.getElementById('resData').value;
+            const novoRegistro = {
+                cliente: document.getElementById('resCliente').value.trim(),
+                evento: document.getElementById('resEvento').value.trim(),
+                pessoas: document.getElementById('resPessoas').value.trim(),
+                obs: document.getElementById('resObs').value.trim(),
+                criadoEm: new Date().toISOString()
+            };
+
+            await salvarReserva(dataISO, novoRegistro);
+            document.getElementById('reservaForm').reset();
+            btn.disabled = false;
+            btn.textContent = 'BLOQUEAR DATA E SALVAR RESERVA';
+        });
+
+        document.getElementById('adminPrev').addEventListener('click', () => {
+            mesAtual--;
+            if (mesAtual < 0) { mesAtual = 11; anoAtual--; }
+            renderizarCalendarioAdmin();
+        });
+
+        document.getElementById('adminNext').addEventListener('click', () => {
+            mesAtual++;
+            if (mesAtual > 11) { mesAtual = 0; anoAtual++; }
+            renderizarCalendarioAdmin();
+        });
+
+        function iniciarPainel() {
+            atualizarBadgeConexao();
+            carregarReservas();
+        }
+
+        verificarSessao();
+    </script>
+</body>
+</html>
