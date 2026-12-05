@@ -225,7 +225,7 @@
         </div>
     </section>
 
-    <!-- NOVO: MURAL DE DISPONIBILIDADE (CALENDÁRIO) -->
+    <!-- MURAL DE DISPONIBILIDADE (CALENDÁRIO) -->
     <section id="agenda" class="py-20 px-4 bg-charcoal border-y border-gold/20">
         <div class="max-w-5xl mx-auto">
             <div class="text-center max-w-2xl mx-auto mb-12">
@@ -348,7 +348,7 @@
         </div>
     </section>
 
-    <!-- Footer -->
+    <!-- Footer (Sem link de Admin) -->
     <footer class="bg-black py-12 px-4 border-t border-white/10 text-center md:text-left">
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="flex flex-col md:flex-row items-center gap-4">
@@ -369,9 +369,6 @@
                 <a href="https://instagram.com/nascimentochurrasqueiro" target="_blank" class="flex items-center gap-2 text-gray-300 hover:text-gold transition">
                     <i class="fa-brands fa-instagram text-pink-500 text-lg"></i> @nascimentochurrasqueiro
                 </a>
-                <a href="admin.html" class="text-gray-600 hover:text-gold transition text-xs flex items-center gap-1" title="Área Administrativa">
-                    <i class="fa-solid fa-lock"></i> Admin
-                </a>
             </div>
         </div>
         <div class="max-w-6xl mx-auto mt-8 pt-6 border-t border-white/5 text-center text-xs text-gray-600">
@@ -391,13 +388,11 @@
         // =========================================================================
         // COLE AQUI A URL DO SEU FIREBASE REALTIME DATABASE (MESMA DO admin.html)
         // Exemplo: "https://nascimento-buffet-default-rtdb.firebaseio.com"
-        // Se deixar vazio "", ele usa o armazenamento local do navegador para testes.
         // =========================================================================
         const FIREBASE_URL = "";
 
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        // --- Lógica do Mural / Calendário ---
         const meses = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
         const hoje = new Date();
         hoje.setHours(0, 0, 0, 0);
@@ -496,7 +491,7 @@
 
         carregarReservas();
 
-        // --- Formulário WhatsApp ---
+        // Formulário WhatsApp
         document.getElementById('whatsappForm').addEventListener('submit', function(e) {
             e.preventDefault();
 
