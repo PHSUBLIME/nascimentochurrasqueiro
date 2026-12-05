@@ -28,11 +28,11 @@
         }
     </script>
 </head>
-<body class="bg-ember text-gray-100 font-sans min-h-screen">
+<body class="bg-ember text-gray-100 font-sans min-h-screen overflow-x-hidden">
 
     <!-- Tela de Login -->
     <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
-        <div class="bg-charcoal border border-gold/30 rounded-3xl p-8 w-full max-w-md shadow-2xl text-center space-y-6">
+        <div class="bg-charcoal border border-gold/30 rounded-3xl p-6 sm:p-8 w-full max-w-md shadow-2xl text-center space-y-6">
             <div class="w-20 h-20 mx-auto rounded-full bg-[#f7f7f7] p-1 border-2 border-gold overflow-hidden">
                 <img src="https://i.postimg.cc/mgK4SCG9/5a83d545-2b93-4583-904d-08fbfcb3115a.png" alt="Logo" class="w-full h-full object-contain rounded-full">
             </div>
@@ -56,21 +56,21 @@
         </div>
     </div>
 
-    <!-- Painel Principal (Oculto até fazer login) -->
-    <div id="adminPanel" class="hidden">
+    <!-- Painel Principal -->
+    <div id="adminPanel" class="hidden w-full">
         <!-- Header Admin -->
         <header class="bg-charcoal border-b border-gold/20 px-4 py-3 sticky top-0 z-40">
-            <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-4">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-[#f7f7f7] p-0.5 border border-gold overflow-hidden">
+            <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-full bg-[#f7f7f7] p-0.5 border border-gold overflow-hidden flex-shrink-0">
                         <img src="https://i.postimg.cc/mgK4SCG9/5a83d545-2b93-4583-904d-08fbfcb3115a.png" class="w-full h-full object-contain rounded-full">
                     </div>
-                    <div>
-                        <span class="font-bold text-white block leading-none">Gestão de Reservas</span>
-                        <span id="connectionStatus" class="text-[11px] text-amber-400 font-semibold">Verificando conexão...</span>
+                    <div class="min-w-0">
+                        <span class="font-bold text-white block leading-tight text-sm sm:text-base">Gestão de Reservas</span>
+                        <span id="connectionStatus" class="text-[11px] text-amber-400 font-semibold block truncate">Verificando conexão...</span>
                     </div>
                 </div>
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2 flex-shrink-0">
                     <a href="index.html" target="_blank" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-2 rounded-lg transition">
                         <i class="fa-solid fa-external-link-alt mr-1"></i> Ver Site
                     </a>
@@ -81,42 +81,42 @@
             </div>
         </header>
 
-        <main class="max-w-6xl mx-auto p-4 md:p-8 grid lg:grid-cols-12 gap-8">
+        <main class="max-w-6xl mx-auto p-4 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
             
             <!-- Coluna Esquerda: Formulário de Nova Reserva -->
-            <div class="lg:col-span-5 space-y-6">
-                <div class="bg-charcoal border border-gold/30 rounded-2xl p-6 shadow-xl">
-                    <h2 class="text-xl font-bold text-gold mb-1"><i class="fa-solid fa-calendar-plus mr-2"></i>Registrar Reserva</h2>
-                    <p class="text-xs text-gray-400 mb-5">Ao salvar, a data fica marcada como <strong>Reservada</strong> automaticamente no mural do site.</p>
+            <div class="lg:col-span-5 min-w-0">
+                <div class="bg-charcoal border border-gold/30 rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <h2 class="text-lg sm:text-xl font-bold text-gold mb-1"><i class="fa-solid fa-calendar-plus mr-2"></i>Registrar Reserva</h2>
+                    <p class="text-xs text-gray-400 mb-5">Ao salvar, a data fica marcada como <strong>Reservada</strong> automaticamente no site.</p>
 
                     <form id="reservaForm" class="space-y-4">
                         <div>
                             <label class="block text-xs font-bold uppercase text-gray-300 mb-1.5">Data do Evento *</label>
-                            <input type="date" id="resData" required class="w-full bg-ember border border-white/15 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-gold">
+                            <input type="date" id="resData" required class="w-full min-w-0 block bg-ember border border-white/15 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-gold">
                         </div>
 
                         <div>
                             <label class="block text-xs font-bold uppercase text-gray-300 mb-1.5">Nome do Cliente (Privado) *</label>
-                            <input type="text" id="resCliente" required placeholder="Ex: João Pedro" class="w-full bg-ember border border-white/15 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-gold">
+                            <input type="text" id="resCliente" required placeholder="Ex: João Pedro" class="w-full min-w-0 bg-ember border border-white/15 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-gold">
                         </div>
 
-                        <div class="grid grid-cols-2 gap-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-bold uppercase text-gray-300 mb-1.5">Tipo de Evento</label>
-                                <input type="text" id="resEvento" placeholder="Ex: Aniversário" class="w-full bg-ember border border-white/15 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-gold">
+                                <input type="text" id="resEvento" placeholder="Ex: Aniversário" class="w-full min-w-0 bg-ember border border-white/15 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-gold">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold uppercase text-gray-300 mb-1.5">Convidados</label>
-                                <input type="number" id="resPessoas" placeholder="Ex: 60" class="w-full bg-ember border border-white/15 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-gold">
+                                <input type="number" id="resPessoas" placeholder="Ex: 60" class="w-full min-w-0 bg-ember border border-white/15 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-gold">
                             </div>
                         </div>
 
                         <div>
                             <label class="block text-xs font-bold uppercase text-gray-300 mb-1.5">Local / Telefone / Obs (Privado)</label>
-                            <input type="text" id="resObs" placeholder="Ex: Recreio - Sinal pago (21) 99999-9999" class="w-full bg-ember border border-white/15 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-gold">
+                            <input type="text" id="resObs" placeholder="Ex: Recreio - Sinal pago (21) 99999-9999" class="w-full min-w-0 bg-ember border border-white/15 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-gold">
                         </div>
 
-                        <button type="submit" id="btnSalvar" class="w-full bg-gradient-to-r from-[#f8d070] to-[#d49424] text-ember font-extrabold py-3.5 rounded-xl hover:brightness-110 transition">
+                        <button type="submit" id="btnSalvar" class="w-full bg-gradient-to-r from-[#f8d070] to-[#d49424] text-ember font-extrabold py-3.5 px-4 rounded-xl hover:brightness-110 transition text-sm sm:text-base">
                             BLOQUEAR DATA E SALVAR RESERVA
                         </button>
                     </form>
@@ -124,30 +124,34 @@
             </div>
 
             <!-- Coluna Direita: Calendário + Lista de Reservas -->
-            <div class="lg:col-span-7 space-y-6">
+            <div class="lg:col-span-7 space-y-6 min-w-0">
                 
                 <!-- Calendário Rápido -->
-                <div class="bg-charcoal border border-white/10 rounded-2xl p-6">
-                    <div class="flex justify-between items-center mb-4">
-                        <h3 class="font-bold text-lg">Visão do Calendário</h3>
-                        <div class="flex items-center gap-2">
-                            <button id="adminPrev" class="w-8 h-8 rounded-lg bg-ember border border-white/10 text-gold hover:border-gold"><i class="fa-solid fa-chevron-left text-xs"></i></button>
-                            <span id="adminMonthLabel" class="font-bold text-sm min-w-[140px] text-center capitalize"></span>
-                            <button id="adminNext" class="w-8 h-8 rounded-lg bg-ember border border-white/10 text-gold hover:border-gold"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                <div class="bg-charcoal border border-white/10 rounded-2xl p-4 sm:p-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-center gap-3 mb-4">
+                        <h3 class="font-bold text-base sm:text-lg">Visão do Calendário</h3>
+                        <div class="flex items-center justify-between w-full sm:w-auto gap-2 bg-ember sm:bg-transparent p-1.5 sm:p-0 rounded-xl">
+                            <button id="adminPrev" class="w-9 h-9 rounded-lg bg-charcoal sm:bg-ember border border-white/10 text-gold hover:border-gold flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-chevron-left text-xs"></i>
+                            </button>
+                            <span id="adminMonthLabel" class="font-bold text-sm sm:min-w-[140px] text-center capitalize"></span>
+                            <button id="adminNext" class="w-9 h-9 rounded-lg bg-charcoal sm:bg-ember border border-white/10 text-gold hover:border-gold flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
                         </div>
                     </div>
-                    <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold uppercase text-gray-400 mb-2">
+                    <div class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center text-[11px] font-bold uppercase text-gray-400 mb-2">
                         <div>D</div><div>S</div><div>T</div><div>Q</div><div>Q</div><div>S</div><div>S</div>
                     </div>
-                    <div id="adminCalendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+                    <div id="adminCalendarGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5"></div>
                 </div>
 
                 <!-- Lista das Datas Reservadas -->
-                <div class="bg-charcoal border border-white/10 rounded-2xl p-6">
+                <div class="bg-charcoal border border-white/10 rounded-2xl p-4 sm:p-6">
                     <div class="flex justify-between items-center mb-4">
-                        <h3 class="font-bold text-lg"><i class="fa-solid fa-list-check text-gold mr-2"></i>Datas Reservadas (<span id="totalCount">0</span>)</h3>
+                        <h3 class="font-bold text-base sm:text-lg"><i class="fa-solid fa-list-check text-gold mr-2"></i>Datas Reservadas (<span id="totalCount">0</span>)</h3>
                     </div>
-                    <div id="reservasList" class="space-y-3 max-h-[400px] overflow-y-auto pr-1">
+                    <div id="reservasList" class="space-y-3 max-h-[420px] overflow-y-auto pr-1">
                         <p class="text-gray-500 text-sm">Carregando reservas...</p>
                     </div>
                 </div>
@@ -158,7 +162,7 @@
 
     <script>
         // =========================================================================
-        // 1. SENHA DO PAINEL ADMIN (Mude para a senha que preferir)
+        // 1. SENHA DO PAINEL ADMIN
         // =========================================================================
         const SENHA_ADMIN = "nascimento2025";
 
@@ -207,11 +211,11 @@
         function atualizarBadgeConexao() {
             const badge = document.getElementById('connectionStatus');
             if (FIREBASE_URL) {
-                badge.innerHTML = '<i class="fa-solid fa-cloud text-emerald-400 mr-1"></i> Online (Sincronizado na Nuvem)';
-                badge.className = 'text-[11px] text-emerald-400 font-semibold';
+                badge.innerHTML = '<i class="fa-solid fa-cloud text-emerald-400 mr-1"></i> Online (Nuvem Conectada)';
+                badge.className = 'text-[11px] text-emerald-400 font-semibold block truncate';
             } else {
-                badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-400 mr-1"></i> Modo Teste Local (Configure o Firebase para sincronizar entre celulares)';
-                badge.className = 'text-[11px] text-amber-400 font-semibold';
+                badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-400 mr-1"></i> Modo Teste Local (Sem Firebase)';
+                badge.className = 'text-[11px] text-amber-400 font-semibold block truncate';
             }
         }
 
@@ -277,22 +281,22 @@
             datasOrdenadas.forEach(dataISO => {
                 const item = reservas[dataISO];
                 const div = document.createElement('div');
-                div.className = 'bg-ember border border-white/10 rounded-xl p-4 flex justify-between items-center gap-4';
+                div.className = 'bg-ember border border-white/10 rounded-xl p-3.5 sm:p-4 flex justify-between items-start gap-3';
                 div.innerHTML = `
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="bg-red-900/60 text-red-200 border border-red-500/40 text-xs font-bold px-2.5 py-0.5 rounded-md">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="bg-red-900/60 text-red-200 border border-red-500/40 text-xs font-bold px-2.5 py-0.5 rounded-md flex-shrink-0">
                                 ${formatarBR(dataISO)}
                             </span>
-                            <span class="font-bold text-white text-sm">${item.cliente}</span>
+                            <span class="font-bold text-white text-sm break-words">${item.cliente}</span>
                         </div>
-                        <p class="text-xs text-gray-400 mt-1.5">
+                        <p class="text-xs text-gray-400 mt-1.5 break-words">
                             ${item.evento ? `🎉 ${item.evento}` : ''} 
                             ${item.pessoas ? `• 👥 ${item.pessoas} pessoas` : ''} 
                             ${item.obs ? `• 📝 ${item.obs}` : ''}
                         </p>
                     </div>
-                    <button onclick="excluirReserva('${dataISO}')" class="text-red-400 hover:text-red-300 hover:bg-red-900/30 p-2 rounded-lg transition" title="Liberar Data">
+                    <button onclick="excluirReserva('${dataISO}')" class="text-red-400 hover:text-red-300 hover:bg-red-900/30 p-2 rounded-lg transition flex-shrink-0" title="Liberar Data">
                         <i class="fa-solid fa-trash-can"></i>
                     </button>
                 `;
@@ -317,8 +321,8 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = reservado
-                    ? 'py-2 rounded-lg bg-red-900/60 border border-red-500 text-white text-xs font-bold hover:brightness-125 transition'
-                    : 'py-2 rounded-lg bg-ember border border-white/10 text-gray-300 text-xs hover:border-gold hover:text-gold transition';
+                    ? 'py-2.5 rounded-lg bg-red-900/60 border border-red-500 text-white text-xs font-bold hover:brightness-125 transition'
+                    : 'py-2.5 rounded-lg bg-ember border border-white/10 text-gray-300 text-xs hover:border-gold hover:text-gold transition';
                 btn.textContent = d;
                 btn.title = reservado ? `Reservado: ${reservado.cliente}` : 'Clique para selecionar esta data';
                 btn.onclick = () => {
@@ -334,6 +338,7 @@
                         document.getElementById('resPessoas').value = '';
                         document.getElementById('resObs').value = '';
                     }
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                 };
                 grid.appendChild(btn);
             }
