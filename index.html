@@ -6,7 +6,6 @@
     <title>Nascimento Churrasqueiro | Buffet de Churrasco para Eventos</title>
     <meta name="description" content="O melhor churrasco para o seu evento! Buffet completo para festas, confraternizações e eventos no Rio de Janeiro. Faça seu orçamento!">
     
-    <!-- Favicon (Ícone na aba do navegador usando a logo) -->
     <link rel="icon" type="image/png" href="https://i.postimg.cc/mgK4SCG9/5a83d545-2b93-4583-904d-08fbfcb3115a.png">
     
     <!-- Tailwind CSS -->
@@ -60,12 +59,10 @@
 </head>
 <body class="bg-ember text-gray-100 font-sans antialiased selection:bg-gold selection:text-ember">
 
-    <!-- Navbar com a Logo em formato de Selo -->
+    <!-- Navbar -->
     <header class="fixed w-full z-50 bg-ember/95 backdrop-blur-md border-b border-gold/20">
         <div class="max-w-6xl mx-auto px-4 py-2.5 flex justify-between items-center">
-            
             <a href="#" class="flex items-center gap-3 group">
-                <!-- Selo Circular com a Logo -->
                 <div class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#f7f7f7] p-1 border-2 border-gold shadow-md overflow-hidden flex-shrink-0 group-hover:scale-105 transition">
                     <img src="https://i.postimg.cc/mgK4SCG9/5a83d545-2b93-4583-904d-08fbfcb3115a.png" alt="Logo Nascimento Churrasqueiro" class="w-full h-full object-contain rounded-full">
                 </div>
@@ -75,18 +72,17 @@
                 </div>
             </a>
             
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold uppercase tracking-wider">
+            <nav class="hidden md:flex items-center space-x-7 text-sm font-semibold uppercase tracking-wider">
                 <a href="#servicos" class="hover:text-gold transition">O Buffet</a>
                 <a href="#cardapio" class="hover:text-gold transition">Estrutura</a>
-                <a href="#sobre" class="hover:text-gold transition">Quem Faz</a>
+                <a href="#agenda" class="hover:text-gold transition text-goldLight"><i class="fa-regular fa-calendar mr-1"></i> Agenda</a>
                 <a href="#orcamento" class="gold-gradient text-ember px-5 py-2.5 rounded-full font-bold hover:brightness-110 transition shadow-lg shadow-gold/20">
                     Pedir Orçamento
                 </a>
             </nav>
 
-            <!-- Mobile CTA -->
-            <a href="#orcamento" class="md:hidden gold-gradient text-ember px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider">
-                Orçamento
+            <a href="#agenda" class="md:hidden gold-gradient text-ember px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider">
+                Ver Agenda
             </a>
         </div>
     </header>
@@ -94,7 +90,6 @@
     <!-- Hero Section -->
     <section class="bg-hero-pattern min-h-screen flex items-center pt-28 pb-16 px-4 relative overflow-hidden">
         <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-            
             <div class="space-y-6 text-center md:text-left">
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-crimson/80 border border-gold/40 text-goldLight text-xs md:text-sm font-semibold uppercase tracking-widest">
                     <i class="fa-solid fa-fire text-orange-400"></i> Buffet de Churrasco Profissional
@@ -108,7 +103,6 @@
                     Você aproveita a festa com seus convidados enquanto nós cuidamos de tudo: cortes selecionados, guarnições frescas, equipe treinada e churrasco no ponto perfeito.
                 </p>
 
-                <!-- Badges de Eventos -->
                 <div class="flex flex-wrap justify-center md:justify-start gap-4 text-sm font-semibold text-gray-200 pt-2">
                     <span class="flex items-center gap-2 bg-charcoal px-3 py-2 rounded-lg border border-white/10">
                         <i class="fa-regular fa-calendar-check text-gold"></i> Festas
@@ -121,10 +115,9 @@
                     </span>
                 </div>
 
-                <!-- CTAs -->
                 <div class="flex flex-col sm:flex-row gap-4 pt-4 justify-center md:justify-start">
-                    <a href="#orcamento" class="gold-gradient text-ember font-extrabold px-8 py-4 rounded-xl text-center shadow-xl shadow-gold/20 hover:scale-105 transition transform flex items-center justify-center gap-2">
-                        <i class="fa-brands fa-whatsapp text-xl"></i> FAZER ORÇAMENTO AGORA
+                    <a href="#agenda" class="gold-gradient text-ember font-extrabold px-8 py-4 rounded-xl text-center shadow-xl shadow-gold/20 hover:scale-105 transition transform flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-calendar-days text-xl"></i> CONSULTAR DATAS DISPONÍVEIS
                     </a>
                     <a href="#cardapio" class="border border-gold/50 text-gold hover:bg-gold/10 font-bold px-8 py-4 rounded-xl text-center transition">
                         Ver o que está incluso
@@ -132,31 +125,26 @@
                 </div>
             </div>
 
-            <!-- Foto Destaque + Selo da Logo -->
             <div class="relative flex justify-center">
                 <div class="relative w-72 h-72 md:w-96 md:h-96 rounded-full p-2 bg-gradient-to-tr from-crimson via-gold to-ember shadow-2xl shadow-crimson/40">
-                    <!-- DICA: Quando tiver a foto do churrasqueiro no PostImg, substitua esse link abaixo -->
                     <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
                          alt="Nascimento Churrasqueiro" 
                          class="w-full h-full object-cover rounded-full border-4 border-ember">
                     
-                    <!-- Selo Flutuante com a Logo Oficial -->
                     <div class="absolute -bottom-3 -left-2 md:left-0 w-24 h-24 md:w-28 md:h-28 rounded-full bg-[#f7f7f7] p-1.5 border-2 border-gold shadow-2xl flex items-center justify-center">
                         <img src="https://i.postimg.cc/mgK4SCG9/5a83d545-2b93-4583-904d-08fbfcb3115a.png" alt="Nascimento Churrasqueiro Selo" class="w-full h-full object-contain rounded-full">
                     </div>
 
-                    <!-- Selo de Qualidade -->
                     <div class="absolute -bottom-2 -right-2 md:right-2 bg-charcoal border border-gold/50 px-4 py-2.5 rounded-2xl shadow-xl text-center">
                         <p class="text-gold font-bold text-base md:text-lg leading-none">100%</p>
                         <p class="text-[10px] md:text-xs text-gray-300 uppercase tracking-wider mt-1">Qualidade & Sabor</p>
                     </div>
                 </div>
             </div>
-
         </div>
     </section>
 
-    <!-- Diferenciais / Por que contratar -->
+    <!-- Diferenciais -->
     <section id="servicos" class="py-20 px-4 bg-charcoal border-y border-white/5">
         <div class="max-w-6xl mx-auto">
             <div class="text-center max-w-2xl mx-auto mb-16">
@@ -210,7 +198,6 @@
                                 <p class="text-sm text-gray-400">Picanha, alcatra, contrafilé, frango, coração, linguiça toscana, pão de alho e queijo coalho.</p>
                             </div>
                         </div>
-
                         <div class="flex items-start gap-4 bg-charcoal p-4 rounded-xl border border-white/5">
                             <i class="fa-solid fa-check-circle text-gold text-xl mt-1"></i>
                             <div>
@@ -218,7 +205,6 @@
                                 <p class="text-sm text-gray-400">Arroz branco, feijão tropeiro/farofa especial, maionese, vinagrete e batata.</p>
                             </div>
                         </div>
-
                         <div class="flex items-start gap-4 bg-charcoal p-4 rounded-xl border border-white/5">
                             <i class="fa-solid fa-check-circle text-gold text-xl mt-1"></i>
                             <div>
@@ -229,7 +215,6 @@
                     </div>
                 </div>
 
-                <!-- Grid de Fotos de Serviço -->
                 <div class="grid grid-cols-2 gap-4">
                     <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Carnes na brasa" class="rounded-2xl h-48 md:h-64 w-full object-cover border border-gold/20">
                     <img src="https://images.unsplash.com/photo-1558030006-450675393462?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Churrasco servido" class="rounded-2xl h-48 md:h-64 w-full object-cover border border-gold/20 mt-6">
@@ -240,8 +225,62 @@
         </div>
     </section>
 
+    <!-- NOVO: MURAL DE DISPONIBILIDADE (CALENDÁRIO) -->
+    <section id="agenda" class="py-20 px-4 bg-charcoal border-y border-gold/20">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-gold font-bold uppercase tracking-widest text-xs">Mural de Disponibilidade</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">Confira nossa <span class="text-gold">Agenda de Eventos</span></h2>
+                <p class="text-gray-400 mt-3 text-sm md:text-base">
+                    Veja em tempo real se a data do seu evento está livre. <strong class="text-white">Clique em um dia disponível</strong> para reservar sua data no orçamento!
+                </p>
+            </div>
+
+            <div class="bg-ember rounded-3xl p-6 md:p-8 border border-gold/30 shadow-2xl">
+                <!-- Cabeçalho do Calendário -->
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6 pb-4 border-b border-white/10">
+                    <div class="flex items-center gap-3">
+                        <button id="prevMonth" class="w-10 h-10 rounded-xl bg-charcoal border border-white/10 hover:border-gold text-gold flex items-center justify-center transition">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <h3 id="currentMonthLabel" class="text-xl md:text-2xl font-bold capitalize min-w-[190px] text-center">Carregando...</h3>
+                        <button id="nextMonth" class="w-10 h-10 rounded-xl bg-charcoal border border-white/10 hover:border-gold text-gold flex items-center justify-center transition">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Legenda -->
+                    <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold">
+                        <span class="flex items-center gap-2">
+                            <span class="w-3.5 h-3.5 rounded-full bg-emerald-500/20 border border-emerald-400 inline-block"></span> Disponível
+                        </span>
+                        <span class="flex items-center gap-2">
+                            <span class="w-3.5 h-3.5 rounded-full bg-red-600/40 border border-red-500 inline-block"></span> Reservado
+                        </span>
+                        <span class="flex items-center gap-2">
+                            <span class="w-3.5 h-3.5 rounded-full bg-white/5 border border-white/10 inline-block"></span> Encerrado
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Dias da Semana -->
+                <div class="grid grid-cols-7 gap-2 text-center text-xs font-bold uppercase text-gold mb-3">
+                    <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+                </div>
+
+                <!-- Grid dos Dias -->
+                <div id="calendarGrid" class="grid grid-cols-7 gap-2">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <!-- Status da Data Selecionada -->
+                <div id="agendaFeedback" class="mt-6 p-4 rounded-xl bg-charcoal border border-white/10 text-center text-sm text-gray-300 hidden"></div>
+            </div>
+        </div>
+    </section>
+
     <!-- Sobre / Autoridade -->
-    <section id="sobre" class="py-16 px-4 bg-gradient-to-r from-crimson/40 via-charcoal to-ember border-y border-gold/20">
+    <section id="sobre" class="py-16 px-4 bg-gradient-to-r from-crimson/40 via-charcoal to-ember border-b border-gold/20">
         <div class="max-w-4xl mx-auto text-center space-y-6">
             <h2 class="text-3xl font-bold">Compromisso com o seu evento</h2>
             <p class="text-gray-300 text-lg leading-relaxed">
@@ -255,7 +294,7 @@
         </div>
     </section>
 
-    <!-- Formulário de Orçamento Rápido -->
+    <!-- Formulário de Orçamento -->
     <section id="orcamento" class="py-20 px-4 bg-ember">
         <div class="max-w-3xl mx-auto bg-charcoal rounded-3xl p-8 md:p-12 border border-gold/30 shadow-2xl">
             <div class="text-center mb-8">
@@ -309,7 +348,7 @@
         </div>
     </section>
 
-    <!-- Footer com a Logo Oficial -->
+    <!-- Footer -->
     <footer class="bg-black py-12 px-4 border-t border-white/10 text-center md:text-left">
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="flex flex-col md:flex-row items-center gap-4">
@@ -330,6 +369,9 @@
                 <a href="https://instagram.com/nascimentochurrasqueiro" target="_blank" class="flex items-center gap-2 text-gray-300 hover:text-gold transition">
                     <i class="fa-brands fa-instagram text-pink-500 text-lg"></i> @nascimentochurrasqueiro
                 </a>
+                <a href="admin.html" class="text-gray-600 hover:text-gold transition text-xs flex items-center gap-1" title="Área Administrativa">
+                    <i class="fa-solid fa-lock"></i> Admin
+                </a>
             </div>
         </div>
         <div class="max-w-6xl mx-auto mt-8 pt-6 border-t border-white/5 text-center text-xs text-gray-600">
@@ -337,18 +379,124 @@
         </div>
     </footer>
 
-    <!-- Botão Flutuante do WhatsApp -->
+    <!-- Botão Flutuante WhatsApp -->
     <a href="https://wa.me/5521991189158?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20buffet%20de%20churrasco." 
-       target="_blank" 
-       aria-label="Falar no WhatsApp"
+       target="_blank" aria-label="Falar no WhatsApp"
        class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl shadow-green-500/40 hover:scale-110 transition">
         <i class="fa-brands fa-whatsapp text-3xl"></i>
     </a>
 
-    <!-- Script WhatsApp -->
+    <!-- Scripts -->
     <script>
+        // =========================================================================
+        // COLE AQUI A URL DO SEU FIREBASE REALTIME DATABASE (MESMA DO admin.html)
+        // Exemplo: "https://nascimento-buffet-default-rtdb.firebaseio.com"
+        // Se deixar vazio "", ele usa o armazenamento local do navegador para testes.
+        // =========================================================================
+        const FIREBASE_URL = "";
+
         document.getElementById('year').textContent = new Date().getFullYear();
 
+        // --- Lógica do Mural / Calendário ---
+        const meses = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+        const hoje = new Date();
+        hoje.setHours(0, 0, 0, 0);
+
+        let mesAtual = hoje.getMonth();
+        let anoAtual = hoje.getFullYear();
+        let reservas = {};
+
+        async function carregarReservas() {
+            if (FIREBASE_URL) {
+                try {
+                    const res = await fetch(`${FIREBASE_URL.replace(/\/$/, '')}/reservas.json`);
+                    const data = await res.json();
+                    reservas = data || {};
+                } catch (err) {
+                    console.error('Erro ao buscar agenda:', err);
+                    reservas = {};
+                }
+            } else {
+                reservas = JSON.parse(localStorage.getItem('nascimento_reservas') || '{}');
+            }
+            renderizarCalendario();
+        }
+
+        function formatarISO(ano, mes, dia) {
+            return `${ano}-${String(mes + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+        }
+
+        function renderizarCalendario() {
+            const grid = document.getElementById('calendarGrid');
+            const label = document.getElementById('currentMonthLabel');
+            label.textContent = `${meses[mesAtual]} ${anoAtual}`;
+            grid.innerHTML = '';
+
+            const primeiroDiaSemana = new Date(anoAtual, mesAtual, 1).getDay();
+            const totalDiasMes = new Date(anoAtual, mesAtual + 1, 0).getDate();
+
+            for (let i = 0; i < primeiroDiaSemana; i++) {
+                grid.innerHTML += `<div></div>`;
+            }
+
+            for (let dia = 1; dia <= totalDiasMes; dia++) {
+                const dataISO = formatarISO(anoAtual, mesAtual, dia);
+                const dataObj = new Date(anoAtual, mesAtual, dia);
+                const passado = dataObj < hoje;
+                const reservado = Boolean(reservas[dataISO]);
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+
+                if (passado) {
+                    btn.className = 'py-3 md:py-4 rounded-xl bg-white/5 text-gray-600 cursor-not-allowed text-sm font-semibold';
+                    btn.innerHTML = `<span>${dia}</span>`;
+                    btn.disabled = true;
+                } else if (reservado) {
+                    btn.className = 'py-2.5 md:py-3 rounded-xl bg-red-900/40 border border-red-500/50 text-red-200 cursor-not-allowed flex flex-col items-center justify-center relative';
+                    btn.innerHTML = `
+                        <span class="text-sm font-bold line-through">${dia}</span>
+                        <span class="text-[9px] md:text-[10px] uppercase font-bold text-red-400 mt-0.5">Reservado</span>
+                    `;
+                    btn.onclick = () => {
+                        const fb = document.getElementById('agendaFeedback');
+                        fb.classList.remove('hidden');
+                        fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-red-400 mr-1"></i> O dia <strong>${dia}/${mesAtual + 1}/${anoAtual}</strong> já está reservado! Escolha outra data disponível em verde.`;
+                    };
+                } else {
+                    btn.className = 'py-2.5 md:py-3 rounded-xl bg-emerald-950/40 border border-emerald-500/40 hover:border-gold hover:bg-gold/20 text-white transition flex flex-col items-center justify-center group cursor-pointer';
+                    btn.innerHTML = `
+                        <span class="text-sm font-bold group-hover:text-gold">${dia}</span>
+                        <span class="text-[9px] md:text-[10px] uppercase font-semibold text-emerald-400 group-hover:text-gold mt-0.5">Livre</span>
+                    `;
+                    btn.onclick = () => {
+                        document.getElementById('dataEvento').value = dataISO;
+                        const fb = document.getElementById('agendaFeedback');
+                        fb.classList.remove('hidden');
+                        fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> Data <strong>${String(dia).padStart(2,'0')}/${String(mesAtual + 1).padStart(2,'0')}/${anoAtual}</strong> selecionada! Complete seu pedido abaixo.`;
+                        document.getElementById('orcamento').scrollIntoView({ behavior: 'smooth' });
+                    };
+                }
+
+                grid.appendChild(btn);
+            }
+        }
+
+        document.getElementById('prevMonth').addEventListener('click', () => {
+            mesAtual--;
+            if (mesAtual < 0) { mesAtual = 11; anoAtual--; }
+            renderizarCalendario();
+        });
+
+        document.getElementById('nextMonth').addEventListener('click', () => {
+            mesAtual++;
+            if (mesAtual > 11) { mesAtual = 0; anoAtual++; }
+            renderizarCalendario();
+        });
+
+        carregarReservas();
+
+        // --- Formulário WhatsApp ---
         document.getElementById('whatsappForm').addEventListener('submit', function(e) {
             e.preventDefault();
 
@@ -358,6 +506,11 @@
             const dataEventoRaw = document.getElementById('dataEvento').value;
             const local = document.getElementById('local').value.trim();
             const obs = document.getElementById('obs').value.trim();
+
+            if (dataEventoRaw && reservas[dataEventoRaw]) {
+                alert('Atenção: Esta data consta como RESERVADA na nossa agenda! Por favor, escolha uma data disponível ou consulte disponibilidade no WhatsApp.');
+                return;
+            }
 
             let dataFormatada = 'A definir';
             if (dataEventoRaw) {
